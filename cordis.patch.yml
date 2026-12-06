@@ -1,0 +1,3 @@
+- insert:
+    - id: peak-valley
+      name: '@local/dsh-peak-valley'

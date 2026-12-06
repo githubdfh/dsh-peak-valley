@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek peak and valley hours",
+    "description": "Adds a DeepSeek Peak/Valley bar to the sidebar foot, directly above the account row. It names the DeepSeek API price period in force under the official rule (Beijing time) — Peak on weekdays 09:00–12:00 and 14:00–18:00 with a red dot, Valley for every other hour including weekends and Chinese public holidays with a green dot — and counts down to the next switch in hours, minutes and seconds, naming the state it switches to. The countdown re-scans at each boundary and whenever the page becomes visible. Holidays follow the State Council 2027 arrangement (元旦 1/1–1/3, 春节 2/5–2/13, 清明 4/3–4/5, 劳动节 5/1–5/5, 端午 6/9, 中秋 9/15, 国庆 10/1–10/7) and read Valley, as do 调休 workdays that fall on a weekend. The Host half checks the public holiday-cn dataset once a day (no user data) and, when a year is published that the built-in table lacks, adds one line under the bar such as 假期表 2028 待补 · 让 Agent 更新; nothing is applied automatically, and the line appears after the next page load. The row is hidden while the sidebar is collapsed to its rail, and it yields to the shipped Plugins row when a dynamic Cordis plugin occupies the same footer row. Turning the bundle off removes the row."
+  }
+}

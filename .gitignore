@@ -1,0 +1,12 @@
+# Dependencies and local installs
+node_modules/
+
+# Editor and OS noise
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Runtime leftovers
+*.log
+*.tmp

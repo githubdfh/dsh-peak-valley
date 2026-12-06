@@ -1,0 +1,39 @@
+{
+  "name": "@local/dsh-peak-valley",
+  "version": "1.2.3",
+  "private": true,
+  "type": "module",
+  "description": "Shows whether the DeepSeek API price period is Peak or Valley at the sidebar foot.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/githubdfh/dsh-peak-valley.git"
+  },
+  "keywords": ["dsh", "dsh-plugin", "deepseek", "pricing"],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "dsh": "^0.2.3-alpha.2"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-sidebar"]
+    }
+  }
+}
