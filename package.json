@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-peak-valley",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "private": true,
   "type": "module",
   "description": "Shows whether the DeepSeek API price period is Peak or Valley at the sidebar foot.",

@@ -58,15 +58,15 @@ the built-in table keeps working — and leaves one
 
 ## Limitations
 
-- **Chinese public holidays are listed** in `HOLIDAYS` (`client.js`) from
-  [国务院办公厅关于 2027 年部分节假日安排的通知](https://www.gov.cn/zhengce/zhengceku/202611/content_7085102.htm)
-  (国办发明电〔2026〕10号): 元旦 1/1–1/3, 春节 2/5–2/13, 清明 4/3–4/5,
-  劳动节 5/1–5/5, 端午 6/9, 中秋 9/15, 国庆 10/1–10/7. A holiday on a weekday is
-  off-peak. 调休 workdays that fall on a weekend (1/31, 2/14, 5/8, 9/26, 10/9)
-  stay off-peak through the weekend rule — the official wording is
-  "周一至周五（不含法定节假日）", so a Sunday shift is not a peak day. Extend the
-  list when the next year's arrangement is published; 2026's remaining holidays
-  (9/25–9/27, 10/1–10/7) are already past and are not listed.
+- **Chinese public holidays are listed** in `HOLIDAYS` (`client.js`) for the
+  **current year and the next one**: 2026 (国务院办公厅 2025 年 11 月安排) and
+  2027 ([国办发明电〔2026〕10号](https://www.gov.cn/zhengce/zhengceku/202611/content_7085102.htm)).
+  A holiday on a weekday is off-peak. 调休 workdays that fall on a weekend
+  (2026: 2/14, 2/28, 5/9, 9/20, 10/10; 2027: 1/31, 2/14, 5/8, 9/26, 10/9) stay
+  off-peak through the weekend rule — the official wording is "周一至周五
+  （不含法定节假日）", so a weekend shift is not a peak day. When the next year's
+  arrangement is published, add it and drop the year that has ended; a finished
+  year no longer raises the update hint.
 - The row is hidden while the sidebar is collapsed to its 56 px rail, where the
   footer has no room for text.
 - The update hint reflects the check that ran before the page loaded; a year
@@ -82,6 +82,7 @@ the built-in table keeps working — and leaves one
 
 - Slot: `sidebar.footer.action` (declared by `@deepseek-ai/dsh-client-ui-sidebar`).
 - Rule: `PEAK_WINDOWS` (minutes of the day) and `HOLIDAYS` in `client.js`.
+- Holiday table: keep the current year + the next year, prune older years on update.
 - Countdown: `nextFlip()` finds the boundary, `countdown()` formats it.
 - Styles are component-local and use `--dsw-alias-*` theme tokens only.
 
@@ -89,6 +90,7 @@ the built-in table keeps working — and leaves one
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 1.2.4 | 2026-12-09 | Add the 2026 holiday table; the current year is now covered |
 | 1.2.3 | 2026-12-06 | Public release preparation: license, gitignore, install docs |
 | 1.2.2 | 2026-12-06 | Version record (`CHANGELOG.md`) |
 | 1.2.1 | 2026-12-06 | Update-hint wording and indent |

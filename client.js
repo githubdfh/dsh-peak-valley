@@ -20,18 +20,36 @@ window.__ModuleLoader__.load({
     const PEAK_WINDOWS = [[9 * 60, 12 * 60], [14 * 60, 18 * 60]]
 
     /**
-     * Chinese public holidays in Beijing, `YYYY-MM-DD`, from 国务院办公厅关于
-     * 2027 年部分节假日安排的通知 (国办发明电〔2026〕10号). A holiday that falls
-     * on a weekday is off-peak, which is what the pricing footnote excludes. The
-     * 调休 workdays the same notice places on a weekend stay off-peak through the
-     * weekend rule, matching "周一至周五（不含法定节假日）".
+     * Chinese public holidays in Beijing, `YYYY-MM-DD`. A holiday on a weekday is
+     * off-peak, which is what the pricing footnote excludes; the 调休 workdays the
+     * same notices place on a weekend stay off-peak through the weekend rule
+     * ("周一至周五（不含法定节假日）"), so only off-days are listed here.
      *
-     * Extend this list when the next year's arrangement is published. The billing
-     * plugin (dsh-cost-meter) carries the same kind of table; its 2026 entries
-     * (9/25–9/27 and 10/1–10/7) are already past and are not repeated here.
+     * The table keeps the current year and the next one:
+     *   2026 — 国务院办公厅 2025 年 11 月发布的 2026 年安排
+     *   2027 — 国务院办公厅关于 2027 年部分节假日安排的通知 (国办发明电〔2026〕10号)
+     * When the next year's arrangement is published, add it and drop the year that
+     * has ended. The daily check in `index.js` only asks about the current and next
+     * Beijing year, so a finished year can never raise the update hint.
      */
     const HOLIDAYS = new Set([
-      // 元旦
+      // 2026 — 元旦
+      '2026-01-01', '2026-01-02', '2026-01-03',
+      // 2026 — 春节 (2/14、2/28 are 调休 Saturdays)
+      '2026-02-15', '2026-02-16', '2026-02-17', '2026-02-18', '2026-02-19',
+      '2026-02-20', '2026-02-21', '2026-02-22', '2026-02-23',
+      // 2026 — 清明
+      '2026-04-04', '2026-04-05', '2026-04-06',
+      // 2026 — 劳动节 (5/9 is a 调休 Saturday)
+      '2026-05-01', '2026-05-02', '2026-05-03', '2026-05-04', '2026-05-05',
+      // 2026 — 端午
+      '2026-06-19', '2026-06-20', '2026-06-21',
+      // 2026 — 中秋
+      '2026-09-25', '2026-09-26', '2026-09-27',
+      // 2026 — 国庆 (9/20、10/10 are 调休 weekend workdays)
+      '2026-10-01', '2026-10-02', '2026-10-03', '2026-10-04', '2026-10-05',
+      '2026-10-06', '2026-10-07',
+      // 2027 — 元旦
       '2027-01-01', '2027-01-02', '2027-01-03',
       // 春节: 除夕 to 正月初八 (1/31 and 2/14 are 调休 Sundays, not holidays)
       '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09',
