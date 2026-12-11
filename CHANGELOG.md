@@ -8,6 +8,12 @@
 - **minor（1.x.0）**：功能、规则、数据源、节假日表等行为变化。
 - 不使用 major：插件私有，只随本机的插件管理器安装。
 
+## 1.2.5 — 2026-12-12 — 适配 DSH 0.3.0-alpha.1
+
+- 现象：DSH 升到 `0.3.0-alpha.1` 后，插件被拒绝加载（`incompatible-version`），因为 `engines.dsh` 仍写着 `^0.2.3-alpha.2`，该范围不含 `0.3.0` 系列。
+- 核对：`ctx.interval`（cordis-plugin-timer）、`webserver/index-inject` 事件、`ctx.effect` 在 0.3.0-alpha.1 中均保留；客户端 `ctx.slots.register`（含 `id`/`order`/`locale` 选项）与 `sidebar.footer.action` 插槽（`{ wide }`）也未变；`docs/upgrade-guide/v0.2.3-alpha.4` 的 18 项变更未触及本插件用到的任何接口。
+- 修正：`engines.dsh` 改为 `^0.3.0-alpha.1`（按 dsh-version 约定，下界即当前运行版本，含预发布后缀）。无运行时行为变化。
+
 ## 1.2.4 — 2026-12-09 — 补 2026 年假期表
 
 - 现象：状态栏下方出现提示「假期表 2026 待补 · 让 Agent 更新」。经核查，提示本身是对的——内置表只有 2027，而 2026 是**当前年份**。
