@@ -88,5 +88,41 @@ dsh --version                  # 应为已声明范围内的版本
 ## 10. 文档地图
 
 - `README.md` — 英文用户文档（安装、规则、维护事实、版本表）。
-- `CHANGELOG.md` — 中文逐版详细记录（1.0.0 → 1.2.5）。
+- `CHANGELOG.md` — 中文逐版详细记录（1.0.0 → 1.2.5）；内有「决策记录与已知限制」。
 - `CORE-BIBLE.md` — 本文件。
+
+## 11. 历史与来源（来自项目开发会话的补充事实）
+
+事实来源：**开发会话 `session-<id>`**（2026-11-22 起，1.5MB）＋本会话的兼容性检查
+＋ `CHANGELOG.md`。会话日志在 `~\.dsh\sessions\<cwd-encoded>\session-<id>\session.v4.jsonl.zstd`。
+
+**规则纠正（重要教训）**：首轮我（前一个 Agent）曾建议「00:30–08:30 谷时」——那是 **2025 年 2 月的旧错峰方案，已过时**。
+正确规则来自官方定价页脚注(2)：北京时间**周一至周五 09:00–12:00、14:00–18:00 峰**，其余全谷（含 12–14 点、夜间、周末、
+法定节假日）。**不要凭记忆或旧攻略写时间窗；去核官方定价页。**
+
+**修过的 bug**：1.1.0 之前 `nextFlip()` 只向未来扫 8 天——遇到 2027 春节 9 天长假找不到下一跳、倒计时卡死。
+现在按「北京零点 + 两个峰窗边界」候选点精确扫描（`SCAN_DAYS=32` 天覆盖窗口），**不要改回简单的逐日 8 天扫描**。
+
+**`inject: ['timer']`**：Host 半用 `ctx.interval` 必须 `export const inject = ['timer']`，否则重载时报
+`cannot get property timer without inject`，插件不 applied。这是 1.2.0 踩过的坑。
+
+**Host 每日检查的校验**：年份自洽、日期是真实日历日（`2027-13-99`、`2027-02-30` 都拒）、该年假期不少于 3 天才算「已发布」。
+数据源 `https://cdn.jsdelivr.net/gh/NateScarlet/holiday-cn@master/<year>.json`（每次 ~4KB，20 秒超时）。
+注入走 `webserver/index-inject` 的 global 行（`__PEAK_VALLEY_HOLIDAY_STATUS__`）而不是新增 HTTP 路由——不碰鉴权、不增网络面；
+代价是提示在页面下次加载后才出现。
+
+**与 dsh-cost-meter 的关系**：cost-meter 曾有自己的 `DEFAULT_PEAK_HOLIDAYS` / `peakHolidays` 配置，规则相同（周末/假日=谷，
+调休上班的周末=谷），但它的表停在 2026-10-07 且**是本插件读不到的独立配置**。本插件用的是自己的 `PEAK_WINDOWS` 与
+`HOLIDAYS`——若用户改了 cost-meter 的窗口/假期，需要两处手工同步。不要依赖它。
+
+**版本轨迹**：1.0.0 首版（同日 5 次未编号调整：位置定型、文案、规则改官方口径、红/绿圆标、倒计时）；1.1.0 内置 2027 假期
+（29 天）+ `nextFlip` 候选法；1.2.0 方案 B（Host 每日查 holiday-cn + 注入 + 提示行）+ 修 `inject: ['timer']`；1.2.1 提示文案
+自包含；1.2.2 文档版本记录；1.2.3 公开准备（MIT、.gitignore、.gitattributes、README Install）；1.2.4 补 2026 假期（62 条）；
+1.2.5 放宽 engines 到 `^0.3.0-alpha.1`。
+
+**托管**：GitHub 公开仓库 `githubdfh/dsh-peak-valley`，`master`，MIT，`Copyright 2026 githubdfh`；流程沿用用户 trading 仓库习惯
+（git pull --rebase → 改 → status/diff → add → commit → push）。**仅本插件有远端**。
+
+**选型记录**：法定假日自动更新评估过多个方案（12 月查一次→锁定一年被否：公告 10 月下旬–11 月中旬就发布、单点失败会锁死一年；
+采用每日查当年+次年、拿到即提示的 B 方案）；运行时 token 消耗为 0（不注册 tool、不写 system prompt）。
+1.2.2 的记录放在 `CHANGELOG.md` 末尾（决策记录、已知限制），改规则前先看。
