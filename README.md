@@ -1,5 +1,7 @@
 # DeepSeek peak and valley hours
 
+> Maintainers: read [`CORE-BIBLE.md`](CORE-BIBLE.md) first (invariants, compatibility rules, pitfalls).
+
 A DSH bundle that puts a small bar at the sidebar foot, directly above the account
 (avatar) row, naming the DeepSeek API price period in force and counting down to
 the next switch.
@@ -38,7 +40,7 @@ This repository is a DSH bundle: a package whose `package.json` declares
 3. Enable the row, then refresh the page. The bar appears at the sidebar foot,
    directly above the account row.
 
-It needs DSH `^0.2.3-alpha.2` (`engines.dsh`) and the Web GUI. To pick up a new
+It needs DSH `^0.3.0-alpha.1` (`engines.dsh`) and the Web GUI. To pick up a new
 commit, `git pull` and toggle the row off and on again.
 
 ## Keeping the table current
@@ -90,6 +92,7 @@ the built-in table keeps working — and leaves one
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 1.2.5 | 2026-12-12 | Declare DSH 0.3.0-alpha.1 support (`engines.dsh ^0.3.0-alpha.1`) |
 | 1.2.4 | 2026-12-09 | Add the 2026 holiday table; the current year is now covered |
 | 1.2.3 | 2026-12-06 | Public release preparation: license, gitignore, install docs |
 | 1.2.2 | 2026-12-06 | Version record (`CHANGELOG.md`) |
