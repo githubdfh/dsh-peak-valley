@@ -93,8 +93,8 @@ dsh --version                  # 应为已声明范围内的版本
 
 ## 11. 历史与来源（来自项目开发会话的补充事实）
 
-事实来源：**开发会话 `session-<id>`**（2026-11-22 起，1.5MB）＋本会话的兼容性检查
-＋ `CHANGELOG.md`。会话日志在 `~\.dsh\sessions\<cwd-encoded>\session-<id>\session.v4.jsonl.zstd`。
+事实来源：**开发会话 `<dev-session>`**（2026-11-22 起，1.5MB）＋本会话的兼容性检查
+＋ `CHANGELOG.md`。会话日志在 `~\.dsh\sessions\<cwd-encoded>\<session-id>\session.v4.jsonl.zstd`。
 
 **规则纠正（重要教训）**：首轮我（前一个 Agent）曾建议「00:30–08:30 谷时」——那是 **2025 年 2 月的旧错峰方案，已过时**。
 正确规则来自官方定价页脚注(2)：北京时间**周一至周五 09:00–12:00、14:00–18:00 峰**，其余全谷（含 12–14 点、夜间、周末、
