@@ -92,6 +92,7 @@ the built-in table keeps working — and leaves one
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 1.2.6 | 2026-12-26 | Widen `engines.dsh` to `^0.3.0-alpha.1 \|\| ^0.4.0-alpha.1`; runtime code unchanged |
 | 1.2.5 | 2026-12-12 | Declare DSH 0.3.0-alpha.1 support (`engines.dsh ^0.3.0-alpha.1`) |
 | 1.2.4 | 2026-12-09 | Add the 2026 holiday table; the current year is now covered |
 | 1.2.3 | 2026-12-06 | Public release preparation: license, gitignore, install docs |

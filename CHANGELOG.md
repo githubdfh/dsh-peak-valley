@@ -8,6 +8,12 @@
 - **minor（1.x.0）**：功能、规则、数据源、节假日表等行为变化。
 - 不使用 major：插件私有，只随本机的插件管理器安装。
 
+## 1.2.6 — 2026-12-26 — 适配 DSH 0.4.0-alpha.1
+
+- 现象：`0.4.0-alpha.1` 发布在 `alpha` 标签，插件 `engines.dsh: ^0.3.0-alpha.1` 的 caret 只覆盖 0.3.x，闸门以 `incompatible-version` 拦下。
+- 核对：逐项检查 `v0.4.0-alpha.1` 的 11 条升级指引——插件不使用被移除的 `agentCarrier` / `parentAgentOptionsForDelegation`、不注册 JobRegistry 或 workspace/follow、不依赖文件预览或辅助模型字段；服务键无关联子服务 `remote.` / `connection.` / `uiSession.`，`ctx.on` 只用两个参数。目标包仍提供 `ctx.interval`、`webserver/index-inject`、`ctx.slots` 和 `sidebar.footer.action`（仍以 `{ wide }` 渲染），无需改运行时代码。
+- 修正：`engines.dsh` 改为 `^0.3.0-alpha.1 || ^0.4.0-alpha.1`，同时保留当前运行的 0.3.0-rc.5 与目标 0.4.0-alpha.1 加载资格。无运行时行为变化。
+
 ## 1.2.5 — 2026-12-12 — 适配 DSH 0.3.0-alpha.1
 
 - 现象：DSH 升到 `0.3.0-alpha.1` 后，插件被拒绝加载（`incompatible-version`），因为 `engines.dsh` 仍写着 `^0.2.3-alpha.2`，该范围不含 `0.3.0` 系列。
