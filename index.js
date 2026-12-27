@@ -16,7 +16,9 @@ const BEIJING_OFFSET_MS = 8 * 60 * 60 * 1000
 const FETCH_TIMEOUT_MS = 20_000
 
 /** The daily check needs the timer service for its interval. */
-export const inject = ['timer']
+// DSH 0.4.0-alpha.2 moved Cordis' timer service key to `std:timer`.
+// The mixed-in ctx.interval() helper remains available with this inject.
+export const inject = ['std:timer']
 
 /** Beijing calendar year of an instant. */
 function beijingYear(now = Date.now()) {

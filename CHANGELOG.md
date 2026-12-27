@@ -8,6 +8,14 @@
 - **minor（1.x.0）**：功能、规则、数据源、节假日表等行为变化。
 - 不使用 major：插件私有，只随本机的插件管理器安装。
 
+## 1.2.7 — 2026-12-27 — 修复 DSH 0.4.0-alpha.2 起 timer 注入键
+
+- 现象：升级到 `0.4.0-alpha.2` 后插件 `enabled=true` 但 `fiberPhase=pending`，Host 半不运行，节假日检查及 `webserver/index-inject` 注入失效；基础峰谷计算仍在客户端本地工作。
+- 原因：DSH 0.4.0-alpha.2 把 Cordis 官方 Timer 服务迁到 `std` 命名空间，服务键由 `timer` 改为 `std:timer`（升级指引 `v0.4.0-alpha.2/cordis-std-timer`）。调用 `ctx.interval()` 的插件也必须注入新键；辅助方法仍混入 `ctx`。
+- 修正：`index.js` 的 `export const inject` 改为 `['std:timer']`。`ctx.interval()` 调用处不变，无其他行为变化。
+- 版本范围：`engines.dsh` 收紧为 `^0.4.0-alpha.2`。旧范围声称支持但实际无法在 0.3.x 或 0.4.0-alpha.1 激活；已核对 rc.1 仍提供 `std:timer`，caret 覆盖后续 0.4 预发布/RC/正式版。
+- 验证：在 0.4.0-alpha.2 运行实例上重新组合后检查 `list_plugins` 为 `active`；另按 dsh-version 约定核对当前运行版本。
+
 ## 1.2.6 — 2026-12-26 — 适配 DSH 0.4.0-alpha.1
 
 - 现象：`0.4.0-alpha.1` 发布在 `alpha` 标签，插件 `engines.dsh: ^0.3.0-alpha.1` 的 caret 只覆盖 0.3.x，闸门以 `incompatible-version` 拦下。
